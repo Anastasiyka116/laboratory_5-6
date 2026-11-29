@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Завдання 2 — погода</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>🌤 Погода</h1>
+    <p class="subtitle">Завдання 2 — отримання даних з OpenWeatherMap за допомогою fetch</p>
+
+    <section class="card">
+      <label for="cityInput">Місто:</label>
+      <div class="row">
+        <input type="text" id="cityInput" value="London" autocomplete="off">
+        <!-- Кнопка, при натисканні на яку завантажуються дані -->
+        <button type="button" id="weatherBtn">Показати погоду</button>
+      </div>
+
+      <!-- Елемент div для відображення даних про погоду -->
+      <div id="weather" class="weather" aria-live="polite"></div>
+    </section>
+
+    <a class="back" href="../index.html">← до списку завдань</a>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
