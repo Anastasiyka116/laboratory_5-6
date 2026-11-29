@@ -1,0 +1,17 @@
+{
+  "title": "Мови програмування",
+  "items": [
+    "JavaScript",
+    "Python",
+    "Java",
+    "C",
+    "C++",
+    "C#",
+    "TypeScript",
+    "Go",
+    "Rust",
+    "PHP",
+    "Kotlin",
+    "Swift"
+  ]
+}

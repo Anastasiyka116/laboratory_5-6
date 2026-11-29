@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Завдання 1 — завантаження JSON</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #e0eafc, #cfdef3);
+      color: #222;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 32px 16px;
+    }
+
+    h1 { text-align: center; margin-bottom: 4px; }
+
+    .subtitle { text-align: center; color: #555; margin-top: 0; }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    nav a {
+      padding: 10px 22px;
+      border-radius: 8px;
+      background: #3f6ad8;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    nav a:hover { background: #2f55b8; }
+    nav a.active { background: #1e3c8a; }
+
+    /* Блок жовтого кольору, у який завантажуються дані */
+    #content {
+      background: yellow;
+      border-radius: 10px;
+      padding: 20px 24px;
+      min-height: 120px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    #content h2 { margin-top: 0; }
+    #content ol { margin: 0; padding-left: 24px; line-height: 1.7; }
+    .hint { color: #555; font-style: italic; }
+    .error { color: #b00020; font-weight: 600; }
+
+    .back { display: block; text-align: center; margin-top: 24px; color: #3f6ad8; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Завдання 1</h1>
+    <p class="subtitle">Завантаження даних у форматі JSON з текстових файлів</p>
+
+    <!-- Два посилання: «мови» і «студенти» -->
+    <nav>
+      <a href="1.txt" id="langLink" data-file="1.txt">мови</a>
+      <a href="2.txt" id="studLink" data-file="2.txt">студенти</a>
+    </nav>
+
+    <!-- Блок жовтого кольору -->
+    <div id="content">
+      <p class="hint">Натисніть на посилання «мови» або «студенти», щоб завантажити перелік.</p>
+    </div>
+
+    <a class="back" href="../index.html">← до списку завдань</a>
+  </main>
+
+  <script>
+    const content = document.getElementById('content');
+    const links = document.querySelectorAll('nav a');
+
+    // Завантажує JSON з файла і виводить перелік у жовтий блок
+    async function loadList(fileName) {
+      content.innerHTML = '<p class="hint">Завантаження…</p>';
+
+      try {
+        const response = await fetch(fileName);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        // Файл .txt містить JSON, тому розбираємо відповідь як JSON
+        const data = await response.json();
+
+        const title = document.createElement('h2');
+        title.textContent = data.title;
+
+        const list = document.createElement('ol');
+        data.items.forEach(function (item) {
+          const li = document.createElement('li');
+          li.textContent = item;
+          list.appendChild(li);
+        });
+
+        content.innerHTML = '';
+        content.appendChild(title);
+        content.appendChild(list);
+      } catch (error) {
+        content.innerHTML =
+          `<p class="error">Не вдалося завантажити файл ${fileName}: ${error.message}</p>` +
+          '<p class="hint">Відкрийте сторінку через веб-сервер (наприклад, GitHub Pages ' +
+          'або <code>python3 -m http.server</code>), а не як файл з диска.</p>';
+      }
+    }
+
+    links.forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault(); // не переходити на сторінку файла
+        links.forEach(function (l) { l.classList.remove('active'); });
+        link.classList.add('active');
+        loadList(link.dataset.file);
+      });
+    });
+  </script>
+</body>
+</html>
